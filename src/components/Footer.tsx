@@ -1,4 +1,5 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -16,18 +17,18 @@ const Footer = () => {
             <div>
               <h4 className="font-bold mb-4">Shop</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-primary transition-colors">All Products</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Variety Packs</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Subscriptions</a></li>
+                <li><Link to="/shop" className="hover:text-primary transition-colors">All Products</Link></li>
+                <li><Link to="/shop" className="hover:text-primary transition-colors">Variety Packs</Link></li>
+                <li><Link to="/shop" className="hover:text-primary transition-colors">Subscriptions</Link></li>
               </ul>
             </div>
             
             <div>
               <h4 className="font-bold mb-4">Company</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-primary transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Our Story</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Contact</a></li>
+                <li><Link to="/about" className="hover:text-primary transition-colors">About Us</Link></li>
+                <li><Link to="/about" className="hover:text-primary transition-colors">Our Story</Link></li>
+                <li><Link to="/blog" className="hover:text-primary transition-colors">Blog</Link></li>
               </ul>
             </div>
             
