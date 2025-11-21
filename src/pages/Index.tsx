@@ -1,6 +1,11 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
+import FeaturedProducts from "@/components/FeaturedProducts";
+import Benefits from "@/components/Benefits";
+import Testimonials from "@/components/Testimonials";
+import Newsletter from "@/components/Newsletter";
+import About from "@/components/About";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -11,6 +16,10 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
+        <About />
+        <FeaturedProducts />
+        <Benefits />
+        <Testimonials />
         
         <section className="py-16 md:py-24 bg-muted">
           <div className="container mx-auto px-4 text-center">
@@ -37,6 +46,8 @@ const Index = () => {
             </div>
           </div>
         </section>
+        
+        <Newsletter />
       </main>
       <Footer />
     </div>
