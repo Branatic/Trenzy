@@ -1,5 +1,6 @@
 import { ShoppingCart, Search, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Navigation = () => {
   return (
@@ -7,20 +8,24 @@ const Navigation = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-8">
-            <h1 className="text-2xl font-black text-primary">Quenzy</h1>
+            <Link to="/">
+              <h1 className="text-2xl font-black text-primary cursor-pointer hover:opacity-80 transition-opacity">
+                Quenzy
+              </h1>
+            </Link>
             <div className="hidden md:flex items-center gap-6">
-              <a href="#home" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+              <Link to="/" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 Home
-              </a>
-              <a href="#shop" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+              </Link>
+              <Link to="/shop" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 Shop
-              </a>
-              <a href="#about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+              </Link>
+              <Link to="/about" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 About Us
-              </a>
-              <a href="#blog" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+              </Link>
+              <Link to="/blog" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 Blog
-              </a>
+              </Link>
             </div>
           </div>
           
