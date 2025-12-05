@@ -74,7 +74,6 @@ const Footer = () => {
                     className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
                     style={{
                       fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
                       fontWeight: 600,
                       color: '#2d2d2d'
                     }}
@@ -88,7 +87,6 @@ const Footer = () => {
                     className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
                     style={{
                       fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
                       fontWeight: 600,
                       color: '#2d2d2d'
                     }}
@@ -102,7 +100,6 @@ const Footer = () => {
                     className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
                     style={{
                       fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
                       fontWeight: 600,
                       color: '#2d2d2d'
                     }}
@@ -131,7 +128,6 @@ const Footer = () => {
                     className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
                     style={{
                       fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
                       fontWeight: 600,
                       color: '#2d2d2d'
                     }}
@@ -145,26 +141,11 @@ const Footer = () => {
                     className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
                     style={{
                       fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
                       fontWeight: 600,
                       color: '#2d2d2d'
                     }}
                   >
                     Our Story
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    to="/blog"
-                    className="text-sm transition-all duration-300 hover:translate-x-1 inline-block"
-                    style={{
-                      fontFamily: "'Baloo 2', cursive",
-                      fontWeight: 500,
-                      fontWeight: 600,
-                      color: '#2d2d2d'
-                    }}
-                  >
-                    Blog
                   </Link>
                 </li>
               </ul>

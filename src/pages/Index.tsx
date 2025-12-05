@@ -1,14 +1,17 @@
+import { lazy, Suspense } from "react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
-import Footer from "@/components/Footer";
-import FeaturedProducts from "@/components/FeaturedProducts";
-import Testimonials from "@/components/Testimonials";
-import Newsletter from "@/components/Newsletter";
 import About from "@/components/About";
-import FlavorCarousel from "@/components/FlavorCarousel";
-import HowItWorks from "@/components/HowItWorks";
-import InstagramFeed from "@/components/InstagramFeed";
-import CTA from "@/components/CTA";
+
+// Lazy load below-the-fold components
+const FeaturedProducts = lazy(() => import("@/components/FeaturedProducts"));
+const FlavorCarousel = lazy(() => import("@/components/FlavorCarousel"));
+const HowItWorks = lazy(() => import("@/components/HowItWorks"));
+const Testimonials = lazy(() => import("@/components/Testimonials"));
+const InstagramFeed = lazy(() => import("@/components/InstagramFeed"));
+const CTA = lazy(() => import("@/components/CTA"));
+const Newsletter = lazy(() => import("@/components/Newsletter"));
+const Footer = lazy(() => import("@/components/Footer"));
 
 const Index = () => {
   return (
@@ -21,28 +24,44 @@ const Index = () => {
         {/* 2. About Section - Meet Trenzy */}
         <About />
 
-        {/* 3. Featured Products */}
-        <FeaturedProducts />
+        {/* 3. Featured Products - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <FeaturedProducts />
+        </Suspense>
 
-        {/* 4. Flavor Carousel */}
-        <FlavorCarousel />
+        {/* 4. Flavor Carousel - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <FlavorCarousel />
+        </Suspense>
 
-        {/* 5. How It Works */}
-        <HowItWorks />
+        {/* 5. How It Works - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <HowItWorks />
+        </Suspense>
 
-        {/* 6. Testimonials */}
-        <Testimonials />
+        {/* 6. Testimonials - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <Testimonials />
+        </Suspense>
 
-        {/* 7. Instagram Feed */}
-        <InstagramFeed />
+        {/* 7. Instagram Feed - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <InstagramFeed />
+        </Suspense>
 
-        {/* 8. CTA Section */}
-        <CTA />
+        {/* 8. CTA Section - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <CTA />
+        </Suspense>
 
-        {/* 9. Newsletter */}
-        <Newsletter />
+        {/* 9. Newsletter - Lazy Loaded */}
+        <Suspense fallback={<div className="h-96" />}>
+          <Newsletter />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense fallback={<div className="h-64" />}>
+        <Footer />
+      </Suspense>
     </div>
   );
 };

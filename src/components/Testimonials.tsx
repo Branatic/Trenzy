@@ -85,12 +85,12 @@ const Testimonials = () => {
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2 animate-slide-up"
+                className="animate-fade-in-up rounded-3xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-2"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.85)',
                   backdropFilter: 'blur(10px)',
                   borderTop: '3px solid #FF8C33',
-                  animationDelay: `${index * 100}ms`
+                  animationDelay: `${index * 200}ms`
                 }}
               >
                 {/* Stars */}

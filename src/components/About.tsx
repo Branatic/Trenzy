@@ -88,9 +88,9 @@ const About = () => {
             </div>
 
             {/* Text Section */}
-            <div className="order-1 md:order-2 ml-16">
+            <div className="order-1 md:order-2 ml-0 md:ml-16 px-4 md:px-0">
               <h2
-                className="text-3xl md:text-5xl font-black mb-4 transition-all duration-1000"
+                className="text-3xl sm:text-4xl md:text-5xl font-black mb-4 transition-all duration-1000"
                 style={{
                   fontFamily: "'Baloo 2', cursive",
                   fontWeight: 700,
@@ -104,7 +104,7 @@ const About = () => {
               </h2>
 
               <p
-                className="text-lg md:text-xl mb-6 transition-all duration-1000"
+                className="text-base sm:text-lg md:text-xl mb-6 transition-all duration-1000"
                 style={{
                   fontFamily: "'Baloo 2', cursive",
                   fontWeight: 500,
@@ -117,7 +117,7 @@ const About = () => {
                 The prebiotic soda that brings together bold flavours, functional fibre and vibes all in one guilt free can!
               </p>
 
-              <div className="space-y-4 mb-6 max-w-[60%]">
+              <div className="space-y-4 mb-6 max-w-full md:max-w-[60%]">
                 {[
                   { icon: Apple, title: '<15 calories in a can!', desc: 'Enjoy guilt-free refreshment', delay: '300ms' },
                   { icon: Leaf, title: '5g of Fibre', desc: 'Support your gut health', delay: '400ms' },

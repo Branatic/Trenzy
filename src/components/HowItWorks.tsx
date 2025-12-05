@@ -1,4 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+
 const HowItWorks = () => {
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const videoRefs = useRef<{ [key: number]: HTMLVideoElement | null }>({});
     const steps = [
         {
             number: "01",
@@ -17,8 +22,46 @@ const HowItWorks = () => {
         },
     ];
 
+    // Intersection Observer to detect when section is visible
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsVisible(true);
+                        // Start playing videos when visible
+                        Object.values(videoRefs.current).forEach((video) => {
+                            if (video) {
+                                video.play();
+                            }
+                        });
+                    } else {
+                        // Pause videos when not visible
+                        Object.values(videoRefs.current).forEach((video) => {
+                            if (video) {
+                                video.pause();
+                            }
+                        });
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => {
+            if (sectionRef.current) {
+                observer.unobserve(sectionRef.current);
+            }
+        };
+    }, []);
+
     return (
         <section
+            ref={sectionRef}
             className="py-16 md:py-24 relative overflow-hidden"
             style={{
                 background: 'radial-gradient(circle at center, #FFB77A 0%, #FFA85C 30%, #FF9A47 60%, #FF8C33 100%)'
@@ -95,10 +138,11 @@ const HowItWorks = () => {
                                     <div className="mb-6 rounded-2xl overflow-hidden shadow-lg">
                                         <div className="aspect-[3/4]">
                                             <video
-                                                autoPlay
+                                                ref={(el) => (videoRefs.current[index] = el)}
                                                 loop
                                                 muted
                                                 playsInline
+                                                preload="none"
                                                 className="w-full h-full object-cover"
                                             >
                                                 <source src={`/Step ${step.number}.webm`} type="video/webm" />

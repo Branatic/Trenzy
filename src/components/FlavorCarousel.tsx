@@ -139,8 +139,8 @@ const FlavorCarousel = () => {
 
                     {/* Main Content - Similar to Meet Trenzy Layout */}
                     <div className="grid md:grid-cols-2 gap-6 lg:gap-10 items-center">
-                        {/* Video Section - Left Side */}
-                        <div className="order-2 md:order-1 flex justify-center relative">
+                        {/* Video Section - First on Mobile */}
+                        <div className="order-1 md:order-1 flex justify-center relative">
                             <div className="w-full max-w-[90%] aspect-[8/9] rounded-3xl overflow-hidden shadow-2xl bg-gray-900 relative">
                                 {flavors.map((flavor, index) => (
                                     <video
@@ -158,8 +158,8 @@ const FlavorCarousel = () => {
                             </div>
                         </div>
 
-                        {/* Text Section - Right Side */}
-                        <div className="order-1 md:order-2 ml-16">
+                        {/* Text Section - Second on Mobile */}
+                        <div className="order-2 md:order-2 ml-0 md:ml-16 px-4 md:px-0">
                             <h3
                                 className="text-3xl md:text-5xl mb-4"
                                 style={{
@@ -183,7 +183,7 @@ const FlavorCarousel = () => {
                             </p>
 
                             {/* Specifications Cards */}
-                            <div className="space-y-4 mb-6 max-w-[60%]">
+                            <div className="space-y-4 mb-6 max-w-full md:max-w-[60%]">
                                 <div
                                     className="flex items-start gap-4 p-4 rounded-xl"
                                     style={{ backgroundColor: '#FFD6AA' }}

@@ -35,7 +35,7 @@ const Newsletter = () => {
         <div className="max-w-2xl mx-auto text-center animate-fade-in">
           {/* Mail Icon */}
           <div
-            className="inline-flex p-4 rounded-full mb-6 shadow-lg"
+            className="inline-flex p-4 rounded-full mb-6 shadow-lg animate-float"
             style={{
               background: 'linear-gradient(135deg, #FF8C33 0%, #FF943E 100%)'
             }}
@@ -67,7 +67,7 @@ const Newsletter = () => {
             <Input
               type="email"
               placeholder="Enter your email"
-              className="flex-1 px-6 py-6 rounded-full text-base"
+              className="flex-1 px-6 py-6 rounded-full text-base transition-all duration-300 focus:scale-105 focus:ring-4 focus:ring-orange-300"
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 0.9)',
                 border: '2px solid #FF8C33',
@@ -76,7 +76,7 @@ const Newsletter = () => {
               }}
             />
             <button
-              className="px-8 py-6 rounded-full font-bold transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl whitespace-nowrap"
+              className="group px-8 py-6 rounded-full font-bold transition-all duration-300 hover:scale-105 shadow-xl hover:shadow-2xl whitespace-nowrap animate-pulse-glow"
               style={{
                 background: 'linear-gradient(135deg, #FF8C33 0%, #FF943E 100%)',
                 color: '#ffffff',

@@ -7,6 +7,7 @@ import CartDropdown from "@/components/CartDropdown";
 
 const Navigation = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { cartCount } = useCart();
 
   return (
@@ -99,7 +100,7 @@ const Navigation = () => {
             <div className="relative">
               <button
                 onClick={() => setIsCartOpen(!isCartOpen)}
-                className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 hover:scale-110"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all duration-300 hover:scale-110 relative"
                 style={{
                   backgroundColor: 'rgba(255, 140, 51, 0.1)',
                   color: '#D9441E'
@@ -121,16 +122,65 @@ const Navigation = () => {
               <CartDropdown isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
             </div>
             <button
-              className="md:hidden w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 hover:scale-110"
+              className="md:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-all duration-300 hover:scale-110"
               style={{
                 backgroundColor: 'rgba(255, 140, 51, 0.1)',
-                color: '#D9441E'
+                color: '#622503'
               }}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-6 w-6" />
             </button>
           </div>
         </div>
+
+        {/* Mobile Menu Dropdown */}
+        {isMobileMenuOpen && (
+          <div
+            className="md:hidden mt-4 rounded-2xl shadow-xl overflow-hidden animate-slide-down"
+            style={{
+              backgroundColor: 'rgba(255, 255, 255, 0.95)',
+              backdropFilter: 'blur(20px)',
+              border: '2px solid rgba(255, 140, 51, 0.2)'
+            }}
+          >
+            <div className="flex flex-col p-4 gap-3">
+              <Link
+                to="/"
+                className="text-base font-semibold py-3 px-4 rounded-xl transition-all duration-200 hover:bg-orange-50"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  color: '#622503'
+                }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+              <Link
+                to="/shop"
+                className="text-base font-semibold py-3 px-4 rounded-xl transition-all duration-200 hover:bg-orange-50"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  color: '#622503'
+                }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                Shop
+              </Link>
+              <Link
+                to="/about"
+                className="text-base font-semibold py-3 px-4 rounded-xl transition-all duration-200 hover:bg-orange-50"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  color: '#622503'
+                }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                About Us
+              </Link>
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );

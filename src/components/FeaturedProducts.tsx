@@ -130,9 +130,9 @@ const FeaturedProducts = () => {
             {products.map((product, index) => (
               <Card
                 key={product.id}
-                className="overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 animate-slide-up"
+                className="animate-fade-in-up overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer"
                 style={{
-                  animationDelay: `${index * 100}ms`,
+                  animationDelay: `${index * 150}ms`,
                   backgroundColor: '#7afff6'
                 }}
                 onMouseEnter={() => handleMouseEnter(product.id)}
